@@ -6,9 +6,10 @@ from common.request_client import RequestClient
 
 client=RequestClient()
 
-#open('data/users.yaml')：打开data/users.yaml文件，返回文件对象
-#yaml.safe_load(...)：安全解析/加载YAML内容，转换为Python对象
-raw=yaml.safe_load(open('data/users.yaml')) #安全解析data/users.yaml中的YAML内容，转换为Python对象，赋值给raw
+
+with open("data/users.yaml") as f:
+    raw=yaml.safe_load(f)  #把f文件里的内容用yaml安全加载出来，转化为python字典，然后赋值给raw变量
+
 
 #从raw的每个字典的元素中提取id和expected，组成元组列表赋值给cases
 cases = [(c["id"], c["expected"]) for c in raw]  
