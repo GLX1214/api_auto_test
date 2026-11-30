@@ -22,7 +22,7 @@ base_url = config["base_url"]    #从config里获取base_url并赋值给base_url
 #pytest 的参数化测试装饰器：让同一个测试函数用多组参数分别运行，每组参数生成一个独立的测试用例。
 @pytest.mark.parametrize("id, expected", cases)
 
-def test_users_add(id,expected):
+def test_users_dd(id,expected):
     response=client.get(f"{base_url}/users/{id}")#向{base_url}/users/{id}发起GET请求，将响应赋值给 response
 
     print("实际返回的状态码是：",response.status_code)
