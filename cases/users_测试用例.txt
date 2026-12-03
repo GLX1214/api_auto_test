@@ -14,19 +14,19 @@ TC003
 标题：查询非数字ID——无效等价类
 方法：等价类划分（无效等价类）
 请求：GET https://jsonplaceholder.typicode.com/users/abc
-预期结果：状态码 400；返回错误提示信息
+预期结果：状态码 404；返回错误提示信息
 
 TC004
 标题：查询不存在的用户——无效等价类
 方法：等价类划分（无效等价类）
 请求：GET https://jsonplaceholder.typicode.com/users/-1
-预期结果：状态码 400；返回错误提示信息
+预期结果：状态码 404；返回错误提示信息
 
 TC005
 标题：查询不存在的用户——无效等价类
 方法：等价类划分（无效等价类）
 请求：GET https://jsonplaceholder.typicode.com/users/1.5
-预期结果：状态码 400；返回错误提示信息
+预期结果：状态码 404；返回错误提示信息
 
 TC006
 标题：测边界值上点，最小有效id
