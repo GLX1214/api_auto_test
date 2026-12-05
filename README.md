@@ -32,3 +32,12 @@ api_auto_test/
 - 请求封装与用例分离，配置与代码解耦
 - 正常场景（200）与异常场景（404）断言
 - pytest.ini 统一 -v -s 参数，clone 后一条命令运行
+
+## 数据验证链路
+
+```mermaid
+graph TD
+    A[pytest 测试脚本] --> B[Flask 本地服务]
+    B --> C[(MySQL 数据库)]
+```
+
