@@ -41,3 +41,20 @@ graph TD
     B --> C[(MySQL 数据库)]
 ```
 
+## 测试报告
+
+使用 Allure 生成可视化测试报告，报告展示每条用例的中文标题、执行步骤和通过状态。
+
+![Allure 测试报告](images/allure-report.png)
+
+### 怎么生成报告
+
+```bash
+# 1. 确保被测服务已启动（另一个终端）
+python3 app.py
+
+# 2. 跑测试并生成 Allure 数据
+python3 -m pytest tests/ --alluredir=reports/allure-results
+
+# 3. 打开报告（自动打开浏览器）
+allure serve reports/allure-results
