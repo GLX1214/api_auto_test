@@ -1,22 +1,19 @@
-import yaml
-
+import allure
 import pytest
-
+import yaml
 from common.request_client import RequestClient
 
-client=RequestClient()
+client = RequestClient()
 
-with open("data/users.yaml") as f:
-    raw=yaml.safe_load(f)  #把f文件里的内容用yaml安全加载出来，转化为python字典，然后赋值给raw变量
+with open("data/users.yaml", encoding="utf-8") as f:
+    raw = yaml.safe_load(f)
+cases = [(c["id"], c["expected"]) for c in raw]
 
-#从raw的每个字典的元素中提取id和expected，组成元组列表赋值给cases
-cases = [(c["id"], c["expected"]) for c in raw]  
-
-#pytest 的参数化测试装饰器：让同一个测试函数用多组参数分别运行，每组参数生成一个独立的测试用例。
+@allure.title("数据驱动查询 id={id}，预期状态码 {expected}")
 @pytest.mark.parametrize("id, expected", cases)
-def test_users_dd(base_url, id,expected):
-    response=client.get(f"{base_url}/users/{id}")#向{base_url}/users/{id}发起GET请求，将响应赋值给 response
-
-    print("实际返回的状态码是：",response.status_code)
-
-    assert response.status_code == expected
+def test_users_dd(base_url, id, expected):
+    with allure.step(f"步骤1：请求 /users/{id}"):
+        response = client.get(f"{base_url}/users/{id}")
+    with allure.step(f"步骤2：断言状态码为{expected}"):
+        print("实际返回的状态码是:", response.status_code)
+        assert response.status_code == expected

@@ -1,27 +1,20 @@
-import yaml 
-
+import allure
 from common.request_client import RequestClient
 
-client_1=RequestClient()
+client = RequestClient()
 
-with open("config/config.yaml",encoding="utf-8") as f:
-    config=yaml.safe_load(f)
+@allure.title("查询存在用户 id=1——返回200")
+def test_users_1(base_url):
+    with allure.step("步骤1：请求 /users/1"):
+        response = client.get(f"{base_url}/users/1")
+    with allure.step("步骤2：断言状态码为200"):
+        print("实际返回的状态码是:", response.status_code)
+        assert response.status_code == 200
 
-base_url=config["base_url"]
-
-def test_users_1():
-
-    response=client_1.get(base_url + "/users/1")
-
-    print("实际返回的状态码是：",response.status_code)
-
-    assert response.status_code == 200
-
-
-def test_users_404():
-
-    response=client_1.get(base_url + "/users/9999")
-
-    print("实际返回的状态码是：",response.status_code)
-
-    assert response.status_code == 404
+@allure.title("查询不存在用户 id=9999——返回404")
+def test_users_404(base_url):
+    with allure.step("步骤1：请求 /users/9999"):
+        response = client.get(f"{base_url}/users/9999")
+    with allure.step("步骤2：断言状态码为404"):
+        print("实际返回的状态码是:", response.status_code)
+        assert response.status_code == 404

@@ -1,3 +1,4 @@
+import allure
 import requests
 import pymysql
 
@@ -12,9 +13,14 @@ def get_stock():
     conn.close()
     return stock
 
+@allure.title("下单成功——库存真实扣减一致性验证")
 def test_order_reduces_stock():
-    before = get_stock()                             # 下单前：100
-    resp = requests.post(f'{BASE}/orders', json={'num': 1})   # 调下单接口
-    after = get_stock()                              # 下单后：99
-    assert resp.status_code == 200                   # 接口说成功
-    assert after == before - 1                       # 库里真减了 → 一致性成立
+    with allure.step("步骤1：下单前查询库存"):
+        before = get_stock()
+    with allure.step("步骤2：调用下单接口"):
+        resp = requests.post(f'{BASE}/orders', json={'num': 1})
+    with allure.step("步骤3：下单后再次查询库存"):
+        after = get_stock()
+    with allure.step("步骤4：断言接口成功且库存减1"):
+        assert resp.status_code == 200
+        assert after == before - 1
