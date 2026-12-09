@@ -33,6 +33,26 @@ api_auto_test/
 - 正常场景（200）与异常场景（404）断言
 - pytest.ini 统一 -v -s 参数，clone 后一条命令运行
 
+## 被测系统
+
+本地自建业务服务（Flask + pymysql + MySQL），模拟电商核心流程，替代公开 Mock API。
+
+提供 5 个接口：
+
+| 接口 | 方法 | 说明 |
+|---|---|---|
+| /login | POST | 登录，返回 token |
+| /products | GET | 商品列表 |
+| /products/1 | GET | 单个商品 |
+| /orders | POST | 下单，扣减库存 |
+| /users/{id} | GET | 用户查询（兼容原有用例） |
+
+启动：`python3 shop_server.py`（5001 端口）
+
+> 迁移说明：原用例基于 jsonplaceholder，迁移时仅修改 config.yaml 的 base_url 指向本地服务，
+> 并为服务补充 /users/{id} 接口，原有 8 条用例无需改动全部通过——配置与用例解耦。
+
+
 ## 数据验证链路
 
 ```mermaid
