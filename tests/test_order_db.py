@@ -2,7 +2,7 @@ import allure
 import requests
 import pymysql
 
-BASE = 'http://127.0.0.1:5000'
+BASE = 'http://127.0.0.1:5001'
 
 def get_stock():
     conn = pymysql.connect(host='127.0.0.1', user='tester',
